@@ -1,5 +1,7 @@
 # 📦 Sistema de Gestão de Inventários — FIDB
 
+![Interface da aplicação](screenshot.png)
+
 ## 📖 Sobre o projeto
 
 Este repositório contém o **Sistema de Gestão de Inventários**, desenvolvido como parte da **Formação Inicial de Desenvolvimento Backend** — Módulo 9: Fundamentos da Arquitectura MVC aplicados ao PHP.
@@ -35,21 +37,21 @@ Este projecto tem como objectivo praticar:
 
 ### Área Pública — Login
 
-| Página | Descrição |
-|---|---|
+| Página                  | Descrição                  |
+| ----------------------- | -------------------------- |
 | `login.html` → `entrar` | Autenticação do utilizador |
 
 ### Área Administrativa — `admin/` (PHP + sessão protegida)
 
 Acessível apenas a utilizadores autenticados:
 
-| Página / Pasta | Descrição |
-|---|---|
-| `dashboard` | Painel principal com métricas e alertas de stock |
-| `produtos/` | Gestão de produtos (listar, criar, editar, apagar) |
-| `categorias/` | Gestão de categorias |
-| `movimentos/` | Registo e histórico de entradas e saídas de stock |
-| `utilizadores/` | Gestão de contas de acesso ao sistema |
+| Página / Pasta  | Descrição                                          |
+| --------------- | -------------------------------------------------- |
+| `dashboard`     | Painel principal com métricas e alertas de stock   |
+| `produtos/`     | Gestão de produtos (listar, criar, editar, apagar) |
+| `categorias/`   | Gestão de categorias                               |
+| `movimentos/`   | Registo e histórico de entradas e saídas de stock  |
+| `utilizadores/` | Gestão de contas de acesso ao sistema              |
 
 ---
 
@@ -62,47 +64,47 @@ Acessível apenas a utilizadores autenticados:
 
 #### Tabela `utilizadores`
 
-| Campo | Tipo |
-|---|---|
-| id | int (PK, AUTO_INCREMENT) |
-| nome | varchar(100) |
-| email | varchar(150) UNIQUE |
-| senha | varchar(255) — hash bcrypt |
-| perfil | enum('administrador', 'operador', 'visualizador') |
-| estado | enum('ativo', 'inativo') |
-| criado_em | timestamp |
+| Campo     | Tipo                                              |
+| --------- | ------------------------------------------------- |
+| id        | int (PK, AUTO_INCREMENT)                          |
+| nome      | varchar(100)                                      |
+| email     | varchar(150) UNIQUE                               |
+| senha     | varchar(255) — hash bcrypt                        |
+| perfil    | enum('administrador', 'operador', 'visualizador') |
+| estado    | enum('ativo', 'inativo')                          |
+| criado_em | timestamp                                         |
 
 #### Tabela `categorias`
 
-| Campo | Tipo |
-|---|---|
-| id | int (PK, AUTO_INCREMENT) |
-| nome | varchar(100) UNIQUE |
+| Campo | Tipo                     |
+| ----- | ------------------------ |
+| id    | int (PK, AUTO_INCREMENT) |
+| nome  | varchar(100) UNIQUE      |
 
 #### Tabela `produtos`
 
-| Campo | Tipo |
-|---|---|
-| id | int (PK, AUTO_INCREMENT) |
-| nome | varchar(150) |
-| descricao | text |
-| preco | decimal(10,2) |
-| quantidade | int — stock actual |
-| quantidade_minima | int — limiar de alerta |
-| categoria_id | int (FK → categorias) |
-| criado_em | timestamp |
+| Campo             | Tipo                     |
+| ----------------- | ------------------------ |
+| id                | int (PK, AUTO_INCREMENT) |
+| nome              | varchar(150)             |
+| descricao         | text                     |
+| preco             | decimal(10,2)            |
+| quantidade        | int — stock actual       |
+| quantidade_minima | int — limiar de alerta   |
+| categoria_id      | int (FK → categorias)    |
+| criado_em         | timestamp                |
 
 #### Tabela `movimentos`
 
-| Campo | Tipo |
-|---|---|
-| id | int (PK, AUTO_INCREMENT) |
-| produto_id | int (FK → produtos) |
-| tipo | enum('entrada', 'saida') |
-| quantidade | int |
-| observacao | varchar(255) |
-| utilizador_id | int (FK → utilizadores) |
-| criado_em | timestamp |
+| Campo         | Tipo                     |
+| ------------- | ------------------------ |
+| id            | int (PK, AUTO_INCREMENT) |
+| produto_id    | int (FK → produtos)      |
+| tipo          | enum('entrada', 'saida') |
+| quantidade    | int                      |
+| observacao    | varchar(255)             |
+| utilizador_id | int (FK → utilizadores)  |
+| criado_em     | timestamp                |
 
 ---
 
@@ -170,38 +172,38 @@ inventario/
 
 ## 🔀 Tabela de rotas
 
-| Método | URL | Controller | Action |
-|---|---|---|---|
-| GET | `/login` | AuthController | loginForm |
-| POST | `/login` | AuthController | login |
-| GET | `/logout` | AuthController | logout |
-| GET | `/` | DashboardController | index |
-| GET | `/produtos` | ProdutoController | index |
-| GET | `/produtos/novo` | ProdutoController | create |
-| POST | `/produtos` | ProdutoController | store |
-| GET | `/produtos/:id/editar` | ProdutoController | edit |
-| POST | `/produtos/:id` | ProdutoController | update |
-| GET | `/produtos/:id/apagar` | ProdutoController | deleteConfirm |
-| POST | `/produtos/:id/apagar` | ProdutoController | delete |
-| GET | `/categorias` | CategoriaController | index |
-| GET | `/categorias/nova` | CategoriaController | create |
-| POST | `/categorias` | CategoriaController | store |
-| GET | `/categorias/:id/editar` | CategoriaController | edit |
-| POST | `/categorias/:id` | CategoriaController | update |
-| GET | `/categorias/:id/apagar` | CategoriaController | deleteConfirm |
-| POST | `/categorias/:id/apagar` | CategoriaController | delete |
-| GET | `/movimentos` | MovimentoController | index |
-| GET | `/movimentos/novo` | MovimentoController | create |
-| POST | `/movimentos` | MovimentoController | store |
-| GET | `/utilizadores` | UtilizadorController | index |
-| GET | `/utilizadores/novo` | UtilizadorController | create |
-| POST | `/utilizadores` | UtilizadorController | store |
-| GET | `/utilizadores/:id/editar` | UtilizadorController | edit |
-| POST | `/utilizadores/:id` | UtilizadorController | update |
-| GET | `/utilizadores/:id/senha` | UtilizadorController | senhaForm |
-| POST | `/utilizadores/:id/senha` | UtilizadorController | updateSenha |
-| GET | `/utilizadores/:id/apagar` | UtilizadorController | deleteConfirm |
-| POST | `/utilizadores/:id/apagar` | UtilizadorController | delete |
+| Método | URL                        | Controller           | Action        |
+| ------ | -------------------------- | -------------------- | ------------- |
+| GET    | `/login`                   | AuthController       | loginForm     |
+| POST   | `/login`                   | AuthController       | login         |
+| GET    | `/logout`                  | AuthController       | logout        |
+| GET    | `/`                        | DashboardController  | index         |
+| GET    | `/produtos`                | ProdutoController    | index         |
+| GET    | `/produtos/novo`           | ProdutoController    | create        |
+| POST   | `/produtos`                | ProdutoController    | store         |
+| GET    | `/produtos/:id/editar`     | ProdutoController    | edit          |
+| POST   | `/produtos/:id`            | ProdutoController    | update        |
+| GET    | `/produtos/:id/apagar`     | ProdutoController    | deleteConfirm |
+| POST   | `/produtos/:id/apagar`     | ProdutoController    | delete        |
+| GET    | `/categorias`              | CategoriaController  | index         |
+| GET    | `/categorias/nova`         | CategoriaController  | create        |
+| POST   | `/categorias`              | CategoriaController  | store         |
+| GET    | `/categorias/:id/editar`   | CategoriaController  | edit          |
+| POST   | `/categorias/:id`          | CategoriaController  | update        |
+| GET    | `/categorias/:id/apagar`   | CategoriaController  | deleteConfirm |
+| POST   | `/categorias/:id/apagar`   | CategoriaController  | delete        |
+| GET    | `/movimentos`              | MovimentoController  | index         |
+| GET    | `/movimentos/novo`         | MovimentoController  | create        |
+| POST   | `/movimentos`              | MovimentoController  | store         |
+| GET    | `/utilizadores`            | UtilizadorController | index         |
+| GET    | `/utilizadores/novo`       | UtilizadorController | create        |
+| POST   | `/utilizadores`            | UtilizadorController | store         |
+| GET    | `/utilizadores/:id/editar` | UtilizadorController | edit          |
+| POST   | `/utilizadores/:id`        | UtilizadorController | update        |
+| GET    | `/utilizadores/:id/senha`  | UtilizadorController | senhaForm     |
+| POST   | `/utilizadores/:id/senha`  | UtilizadorController | updateSenha   |
+| GET    | `/utilizadores/:id/apagar` | UtilizadorController | deleteConfirm |
+| POST   | `/utilizadores/:id/apagar` | UtilizadorController | delete        |
 
 ---
 
@@ -254,16 +256,16 @@ inventario/
 
 ## 🏗️ Plano de laboratório
 
-| Sessão | O que se constrói | Duração |
-|---|---|---|
-| Lab 1 | Estrutura de pastas, `.htaccess`, Router, Front Controller | 60 min |
-| Lab 2 | Config BD, Auth (login / logout / sessão), middleware de protecção | 60 min |
-| Lab 3 | CategoriaModel + CategoriaController + Views CRUD | 60 min |
-| Lab 4 | ProdutoModel + ProdutoController + Views CRUD + alerta de stock | 90 min |
-| Lab 5 | MovimentoModel + MovimentoController + actualização de stock | 60 min |
-| Lab 6 | UtilizadorModel + UtilizadorController + Views CRUD + senha | 60 min |
-| Lab 7 | Dashboard — queries de resumo + Views com métricas | 60 min |
-| Lab 8 | Revisão, testes manuais, correcção de bugs em conjunto | 60 min |
+| Sessão | O que se constrói                                                  | Duração |
+| ------ | ------------------------------------------------------------------ | ------- |
+| Lab 1  | Estrutura de pastas, `.htaccess`, Router, Front Controller         | 60 min  |
+| Lab 2  | Config BD, Auth (login / logout / sessão), middleware de protecção | 60 min  |
+| Lab 3  | CategoriaModel + CategoriaController + Views CRUD                  | 60 min  |
+| Lab 4  | ProdutoModel + ProdutoController + Views CRUD + alerta de stock    | 90 min  |
+| Lab 5  | MovimentoModel + MovimentoController + actualização de stock       | 60 min  |
+| Lab 6  | UtilizadorModel + UtilizadorController + Views CRUD + senha        | 60 min  |
+| Lab 7  | Dashboard — queries de resumo + Views com métricas                 | 60 min  |
+| Lab 8  | Revisão, testes manuais, correcção de bugs em conjunto             | 60 min  |
 
 ---
 
