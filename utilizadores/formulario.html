@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Utilizador — Inventário</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="page-app">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo"></div>
+    <p class="nav-label">Menu</p>
+    <ul class="nav">
+      <li><a href="../dashboard.html"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><rect x="1" y="1" width="5.5" height="5.5" rx="1.5" fill="currentColor"/><rect x="8.5" y="1" width="5.5" height="5.5" rx="1.5" fill="currentColor"/><rect x="1" y="8.5" width="5.5" height="5.5" rx="1.5" fill="currentColor"/><rect x="8.5" y="8.5" width="5.5" height="5.5" rx="1.5" fill="currentColor"/></svg>Dashboard</a></li>
+      <li><a href="../produtos/lista.html"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><rect x="1.5" y="1.5" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M5 7.5h5M7.5 5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Produtos</a></li>
+      <li><a href="../categorias/lista.html"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 4h11M2 7.5h7M2 11h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Categorias</a></li>
+      <li><a href="../movimentos/lista.html"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M7.5 1v13M3 5l4.5-4.5L12 5M3 10l4.5 4.5L12 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Movimentos</a></li>
+      <li><a href="lista.html" class="active"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="5" r="3" stroke="currentColor" stroke-width="1.4"/><path d="M2 13c0-3 2.5-5 5.5-5s5.5 2 5.5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Utilizadores</a></li>
+    </ul>
+    <div class="sidebar-footer"><div class="user-info"><div class="avatar">AD</div><div><p class="user-name">Admin</p><p class="user-role">Administrador</p></div></div></div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <!-- Título via PHP: "Novo utilizador" ou "Editar: Maria Souza" -->
+        <h1>Novo utilizador</h1>
+        <p>Preencha os dados de acesso.</p>
+      </div>
+      <a href="../login.html" class="logout-btn">Sair</a>
+    </div>
+    <div class="content">
+
+      <!--
+        Criação : action="/utilizadores"   method="POST" → UtilizadorController@store
+        Edição  : action="/utilizadores/1" method="POST" → UtilizadorController@update
+      -->
+      <form action="#" method="POST" class="form-page">
+
+        <div class="form-card">
+          <h2 class="form-section-title">Dados pessoais</h2>
+          <div class="form-group">
+            <label class="form-label">Nome *</label>
+            <input class="form-input" type="text" name="nome" placeholder="Ex: João Silva" value="" />
+            <!-- <p class="form-error">O nome é obrigatório.</p> -->
+          </div>
+          <div class="form-group">
+            <label class="form-label">E-mail *</label>
+            <input class="form-input" type="email" name="email" placeholder="Ex: joao@inventario.ao" value="" />
+            <!-- <p class="form-error">E-mail já existe no sistema.</p> -->
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Perfil *</label>
+              <select class="form-select" name="perfil">
+                <option value="administrador">Administrador</option>
+                <option value="operador" selected>Operador</option>
+                <option value="visualizador">Visualizador</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Estado</label>
+              <select class="form-select" name="estado">
+                <option value="ativo">Ativo</option>
+                <option value="inativo">Inativo</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!--
+          Bloco de senha: visível apenas na criação.
+          Na edição, o PHP omite este bloco — senha alterada via /utilizadores/1/senha
+        -->
+        <div class="form-card">
+          <h2 class="form-section-title">Senha de acesso</h2>
+          <p class="form-hint" style="margin-bottom:1rem;">Na edição, use a página de alteração de senha para mudar a palavra-passe.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Senha *</label>
+              <input class="form-input" type="password" name="senha" placeholder="Mínimo 8 caracteres" />
+              <p class="form-hint">Guardada com hash bcrypt.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Confirmar senha *</label>
+              <input class="form-input" type="password" name="senha_confirmacao" placeholder="Repetir senha" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions-page">
+          <a href="lista.html" class="btn-secondary">Cancelar</a>
+          <button type="submit" class="btn-primary">
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 7l3.5 3.5L11 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Guardar utilizador
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

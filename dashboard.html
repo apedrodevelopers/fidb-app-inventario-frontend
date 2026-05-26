@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Inventário</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-app">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo"></div>
+    <p class="nav-label">Menu</p>
+    <ul class="nav">
+      <li><a href="dashboard.html" class="active">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><rect x="1" y="1" width="5.5" height="5.5" rx="1.5" fill="currentColor"/><rect x="8.5" y="1" width="5.5" height="5.5" rx="1.5" fill="currentColor"/><rect x="1" y="8.5" width="5.5" height="5.5" rx="1.5" fill="currentColor"/><rect x="8.5" y="8.5" width="5.5" height="5.5" rx="1.5" fill="currentColor"/></svg>
+        Dashboard
+      </a></li>
+      <li><a href="produtos/lista.html">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><rect x="1.5" y="1.5" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M5 7.5h5M7.5 5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Produtos
+      </a></li>
+      <li><a href="categorias/lista.html">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 4h11M2 7.5h7M2 11h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Categorias
+      </a></li>
+      <li><a href="movimentos/lista.html">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M7.5 1v13M3 5l4.5-4.5L12 5M3 10l4.5 4.5L12 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Movimentos
+      </a></li>
+      <li><a href="utilizadores/lista.html">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="5" r="3" stroke="currentColor" stroke-width="1.4"/><path d="M2 13c0-3 2.5-5 5.5-5s5.5 2 5.5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Utilizadores
+      </a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="avatar">AD</div>
+        <div>
+          <!-- Nome e perfil virão de $_SESSION['utilizador'] -->
+          <p class="user-name">Admin</p>
+          <p class="user-role">Administrador</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <h1>Dashboard</h1>
+        <p>Visão geral do inventário.</p>
+      </div>
+      <!-- href="/logout" → AuthController@logout -->
+      <a href="login.html" class="logout-btn">Sair</a>
+    </div>
+
+    <div class="content">
+
+      <!-- Métricas — valores virão de DashboardController -->
+      <div class="metrics">
+        <div class="metric-card">
+          <p class="metric-label">Total de produtos</p>
+          <p class="metric-value">48</p>
+          <p class="metric-sub">Registados no sistema</p>
+        </div>
+        <div class="metric-card">
+          <p class="metric-label">Categorias</p>
+          <p class="metric-value">6</p>
+          <p class="metric-sub">Categorias activas</p>
+        </div>
+        <div class="metric-card alert">
+          <p class="metric-label">Stock baixo</p>
+          <p class="metric-value">5</p>
+          <p class="metric-sub">Produtos abaixo do mínimo</p>
+        </div>
+        <div class="metric-card">
+          <p class="metric-label">Movimentos (mês)</p>
+          <p class="metric-value">23</p>
+          <p class="metric-sub">Entradas e saídas</p>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+
+        <!-- Produtos com stock baixo -->
+        <div class="table-card">
+          <div class="table-header">
+            <h2>⚠ Stock baixo</h2>
+            <a href="produtos/lista.html" class="table-link">Ver todos</a>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Produto</th>
+                <th>Qtd.</th>
+                <th>Mínimo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- foreach ($produtosStockBaixo as $p) -->
+              <tr>
+                <td>Cabo HDMI 2m</td>
+                <td><span class="stock-num low">2</span></td>
+                <td class="muted">10</td>
+              </tr>
+              <tr>
+                <td>Teclado USB</td>
+                <td><span class="stock-num low">1</span></td>
+                <td class="muted">5</td>
+              </tr>
+              <tr>
+                <td>Rato sem fio</td>
+                <td><span class="stock-num low">3</span></td>
+                <td class="muted">8</td>
+              </tr>
+              <tr>
+                <td>Pen Drive 32GB</td>
+                <td><span class="stock-num low">0</span></td>
+                <td class="muted">10</td>
+              </tr>
+              <tr>
+                <td>Hub USB 4 portas</td>
+                <td><span class="stock-num low">2</span></td>
+                <td class="muted">5</td>
+              </tr>
+              <!-- endforeach -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Últimos movimentos -->
+        <div class="table-card">
+          <div class="table-header">
+            <h2>Últimos movimentos</h2>
+            <a href="movimentos/lista.html" class="table-link">Ver todos</a>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Produto</th>
+                <th>Tipo</th>
+                <th>Qtd.</th>
+                <th>Data</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- foreach ($ultimosMovimentos as $m) -->
+              <tr>
+                <td>Monitor 24"</td>
+                <td><span class="badge badge-entrada">Entrada</span></td>
+                <td class="muted">10</td>
+                <td class="muted">26/05</td>
+              </tr>
+              <tr>
+                <td>Cabo HDMI 2m</td>
+                <td><span class="badge badge-saida">Saída</span></td>
+                <td class="muted">5</td>
+                <td class="muted">25/05</td>
+              </tr>
+              <tr>
+                <td>Teclado USB</td>
+                <td><span class="badge badge-saida">Saída</span></td>
+                <td class="muted">4</td>
+                <td class="muted">24/05</td>
+              </tr>
+              <tr>
+                <td>Pen Drive 32GB</td>
+                <td><span class="badge badge-entrada">Entrada</span></td>
+                <td class="muted">20</td>
+                <td class="muted">23/05</td>
+              </tr>
+              <tr>
+                <td>Rato sem fio</td>
+                <td><span class="badge badge-saida">Saída</span></td>
+                <td class="muted">2</td>
+                <td class="muted">22/05</td>
+              </tr>
+              <!-- endforeach -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
