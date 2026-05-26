@@ -4,12 +4,12 @@
 --  Motor: MySQL 8.x
 -- ============================================================
 
-DROP DATABASE IF EXISTS inventario;
-CREATE DATABASE inventario
+DROP DATABASE IF EXISTS fidb_inventario;
+CREATE DATABASE fidb_inventario
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
-USE inventario;
+USE fidb_inventario;
 
 -- ============================================================
 --  TABELA: utilizadores
